@@ -614,12 +614,14 @@ lift_calibration <- function(
         decompEnd = as.Date(.data$decompEnd, "1970-01-01")
       ) %>%
       mutate(
+        # Both ranges include their last period: a day for the study, and
+        # a full dayInterval (e.g. 7 days in weekly data) for the model
         liftDays = as.numeric(
           difftime(.data$liftEndDate, .data$liftStartDate, units = "days")
-        ),
+        ) + 1,
         decompDays = as.numeric(
           difftime(.data$decompEnd, .data$decompStart, units = "days")
-        )
+        ) + dayInterval
       ) %>%
       mutate(
         decompAbsScaled = .data$pred / .data$decompDays * .data$liftDays,
