@@ -1009,7 +1009,7 @@ robyn_mmm <- function(InputCollect,
     getDoParWorkers()
   }
 
-  if (!hyper_fixed) {
+  if (!hyper_fixed && !quiet) {
     cat("\r", paste("\n  Finished in", round(sysTimeDopar[3] / 60, 2), "mins"))
     flush.console()
     close(pb)
